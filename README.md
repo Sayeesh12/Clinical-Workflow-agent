@@ -286,21 +286,49 @@ POST /chat
 
 ## Demo Script (2 minutes)
 
-1. **Ambiguity handling**
+1. **Patient lookup and prescription retrieval**
    > "What is Rahul's date of birth?"
-   → Agent finds Rahul Sharma and Rahul Verma, asks for clarification.
+   → Agent finds Rahul Sharma and Rahul Verma, asks for clarification, then returns Rahul Sharma's prescription.
 
-2. **Patient selection + prescription**
-   > "Use patient ID 1. Get his latest prescription."
-   → Returns Paracetamol 500mg from PostgreSQL.
+2. **Appointment scheduling with approval**
+   > "Schedule an appointment for Rahul Sharma with Dr. Rao on July 9."
+   → Agent asks for the patient and date, then shows the approval panel and confirms the booking after approval.
 
-3. **RAG over SOPs**
-   > "What is the hospital quality improvement protocol?"
-   → Retrieves relevant chunks from ChromaDB, Gemini synthesizes answer.
+3. **RAG over hospital SOPs**
+   > "Ok, list the things unit heads need to remember according to hospital SOP."
+   → Agent retrieves the SOP passage from ChromaDB and synthesizes the answer.
 
-4. **Human-in-the-loop**
-   > "Email Rahul Sharma's prescription to rahul@gmail.com"
-   → Agent drafts email → **approval panel appears** → Approve → email sent (logged).
+---
+
+## Screenshots
+
+These screenshots match the three demo flows above.
+
+### Patient search and prescription lookup
+
+![Patient search and prescription lookup](screenshots/Screenshot%202026-07-05%20173846.png)
+
+*The agent resolves an ambiguous patient query, asks for clarification, and returns Rahul Sharma's prescription.*
+
+### Appointment scheduling with approval
+
+![Appointment approval flow](screenshots/Screenshot%202026-07-06%20175854.png)
+
+*An appointment request triggers the human approval panel with the patient, doctor, and date.*
+
+![Appointment approved](screenshots/Screenshot%202026-07-06%20175953.png)
+
+*After approval, the agent confirms the appointment was successfully scheduled.*
+
+### Hospital SOP RAG demo
+
+![Hospital SOP excerpt](screenshots/Screenshot%202026-07-06%20180143.png)
+
+*A hospital SOP page is retrieved and displayed as source material for the RAG workflow.*
+
+![RAG answer from hospital SOP](screenshots/Screenshot%202026-07-06%20180340.png)
+
+*The agent synthesizes a final answer from the retrieved SOP content.*
 
 ---
 
@@ -366,4 +394,4 @@ MIT (or specify your preferred license)
 
 ## Author
 
-Sayeesh Mahale — [LinkedIn](https://linkedin.com/in/sayeesh-mahale-55788b2b9/)
+Sayeesh Mahale — [LinkedIn](https://linkedin.com/in/sayeesh-mahale-55788b2b9/)

@@ -52,7 +52,7 @@ Desktop.ini
 # ========================
 # ChromaDB vector store
 # ========================
-knowledge/chroma/
+**/knowledge/chroma/
 
 # ========================
 # Alembic

@@ -388,9 +388,6 @@ Open http://localhost:8000 to use the Chat UI.
 
 ---
 
-## License
-
-MIT (or specify your preferred license)
 
 ## Author
 

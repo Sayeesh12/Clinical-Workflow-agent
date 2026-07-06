@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinical Workflow Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-content">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">+</div>
+            <div>
+              <h1>Clinical Workflow Assistant</h1>
+              <p>Patient lookup · SOP search · Appointments · Email</p>
+            </div>
+          </div>
+          <button id="new-chat-btn" class="btn btn-secondary" type="button">
+            New chat
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-container">
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="message assistant">
+            <div class="message-avatar" aria-hidden="true">AI</div>
+            <div class="message-bubble">
+              Hello, Doctor. I can search patients, retrieve prescriptions,
+              look up hospital SOPs, schedule appointments, and draft emails.
+              Sensitive actions require your approval before execution.
+            </div>
+          </div>
+        </div>
+
+        <div id="approval-panel" class="approval-panel hidden">
+          <div class="approval-header">
+            <span class="approval-badge">Approval required</span>
+            <p id="approval-message"></p>
+          </div>
+          <pre id="approval-payload" class="approval-payload"></pre>
+          <div class="approval-actions">
+            <button id="approve-btn" class="btn btn-approve" type="button">
+              Approve
+            </button>
+            <button id="reject-btn" class="btn btn-reject" type="button">
+              Reject
+            </button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="input-area">
+          <textarea
+            id="message-input"
+            rows="1"
+            placeholder="Ask about a patient, SOP, prescription, appointment..."
+            autocomplete="off"
+          ></textarea>
+          <button id="send-btn" class="btn btn-primary" type="submit">
+            Send
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

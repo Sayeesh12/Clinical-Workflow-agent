@@ -270,9 +270,6 @@ docker-compose exec server python -m app.ingestion.ingest_documents
 3. **Advanced RAG Retrieval**:
    - Implement Hybrid Search (BM25 keyword search + Dense Vector Embeddings) and Reranking for enhanced medical document retrieval accuracy.
 
-## License
-
-MIT
 
 ## Author
 

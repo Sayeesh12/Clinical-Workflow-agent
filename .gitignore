@@ -10,6 +10,7 @@ __pycache__/
 .venv/
 venv/
 ENV/
+env/
 
 # Distribution / packaging
 *.egg-info/
@@ -21,7 +22,8 @@ build/
 # Environment & Secrets
 # ========================
 .env
-*.env.local
+.env.*
+!.env.example
 
 # ========================
 # IDE / Editor
@@ -43,21 +45,20 @@ Thumbs.db
 Desktop.ini
 
 # ========================
-# SQLite (checkpointer DB)
+# SQLite (Databases & Checkpointer)
 # ========================
 *.db
 *.db-shm
 *.db-wal
 
 # ========================
-# ChromaDB vector store
+# ChromaDB Vector Store
 # ========================
 **/knowledge/chroma/
 
 # ========================
 # Alembic
 # ========================
-# Keep migration scripts, ignore pycache
 alembic/__pycache__/
 alembic/versions/__pycache__/
 
@@ -68,25 +69,20 @@ alembic/versions/__pycache__/
 logs/
 
 # ========================
-# Testing
+# Testing & Coverage
 # ========================
 .pytest_cache/
 .coverage
 htmlcov/
+.mypy_cache/
 .tox/
-
-# ========================
-# Personal / Reference
-# ========================
-INTERVIEW_GUIDE.md
-
-# ========================
-# Docker
-# ========================
-docker-compose.override.yml
 
 # ========================
 # Misc
 # ========================
+node_modules/
 *.bak
 *.tmp
+
+
+INTERVIEW_GUIDE.md

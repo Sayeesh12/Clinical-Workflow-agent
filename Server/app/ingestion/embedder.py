@@ -1,12 +1,14 @@
+"""Embedder module to generate embeddings and store chunked documents into ChromaDB."""
+
 import logging
 import time
+from typing import List
 
 from langchain_chroma import Chroma
+from langchain_core.documents import Document
 
 from app.core.config import settings
 from app.core.embeddings import embeddings
-from app.rag.loader import load_pdfs_from_directory
-from app.rag.splitter import text_splitter
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +20,7 @@ def _is_rate_limit_error(exc: Exception) -> bool:
 
 def _add_batch_with_retry(
     vector_store: Chroma,
-    batch: list,
+    batch: List[Document],
     max_retries: int = 5,
 ) -> None:
     for attempt in range(max_retries):
@@ -39,13 +41,19 @@ def _add_batch_with_retry(
             time.sleep(wait_seconds)
 
 
-def ingest_sop_documents() -> None:
-    documents = load_pdfs_from_directory(settings.sop_documents_path)
-    if not documents:
-        logger.warning("No SOP documents found in %s", settings.sop_documents_path)
-        return
+def embed_and_store_chunks(chunks: List[Document]) -> int:
+    """Generate embeddings for document chunks and store them into ChromaDB.
 
-    chunks = text_splitter.split_documents(documents)
+    Args:
+        chunks: List of chunked Document objects.
+
+    Returns:
+        int: Number of chunks embedded and indexed into ChromaDB.
+    """
+    if not chunks:
+        logger.warning("No chunks provided to embed_and_store_chunks.")
+        return 0
+
     vector_store = Chroma(
         persist_directory=settings.chroma_persist_directory,
         embedding_function=embeddings,
@@ -68,11 +76,5 @@ def ingest_sop_documents() -> None:
         if index + batch_size < len(chunks):
             time.sleep(settings.embed_ingest_delay_seconds)
 
-    logger.info("Indexed %d chunks into ChromaDB", len(chunks))
-
-
-if __name__ == "__main__":
-    from app.core.logging import setup_logging
-
-    setup_logging()
-    ingest_sop_documents()
+    logger.info("Successfully indexed %d chunks into ChromaDB at '%s'", len(chunks), settings.chroma_persist_directory)
+    return len(chunks)

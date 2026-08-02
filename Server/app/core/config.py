@@ -20,5 +20,16 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     sop_documents_path: str = "knowledge/hospital_docs"
 
+    # AWS S3 Configuration
+    aws_access_key_id: str = ""
+    aws_secret_access_key: str = ""
+    aws_region: str = "us-east-1"
+    s3_bucket_name: str = "clinical-sop-documents"
+
+    # Gmail API Configuration
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    gmail_refresh_token: str = ""
+
 
 settings = Settings()
